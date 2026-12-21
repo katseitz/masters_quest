@@ -31,7 +31,7 @@ SUBJECT=$(sed -n "$((SLURM_ARRAY_TASK_ID + 1))p" $SUBJECT_LIST)
 echo "=== array task $SLURM_ARRAY_TASK_ID | subject $SUBJECT | $(date) ==="
 
 $PYBIN -u /projects/b1108/projects/kat_seitz/masters/aim2/scripts/parametric_regressors/antic_prevfb_concat_v2.py \
-       --subject "$SUBJECT"  --prev-scheme stake_split #--rt-modulator
+       --subject "$SUBJECT"  "$@"
 RC=$?
 
 echo "=== exit code $RC | $(date) ==="

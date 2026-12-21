@@ -140,7 +140,7 @@ CONFIG = {
     "confound_cols": ["trans_x", "trans_y", "trans_z",
                       "rot_x", "rot_y", "rot_z",
                       "white_matter", "csf"],
-    "max_spike_regressors": 80,   # per run
+    "max_spike_regressors": 80,   # per run; above every kept run (max 72 outliers)
 
     "include_run_intercept": True,
 
@@ -166,6 +166,14 @@ CONFIG = {
     # global reference: every Harvard-Oxford cortical voxel inside the
     # subject's analysis mask. Used to ask whether an ROI effect is larger
     # than the brain-wide effect.
+    # anatomical cortical ROIs from the Harvard-Oxford cortical atlas
+    # (cortical_atlas below), looked up by label NAME so an index can't be off.
+    # y_min keeps only voxels at or anterior to that MNI y coordinate.
+    "cortical_rois": {
+        "ai":  {"label": "Insular Cortex", "y_min": 0.0},   # anterior insula
+        "acc": {"label": "Cingulate Gyrus, anterior division"},
+    },
+
     "global_roi": "cortex_all",
     "cortical_atlas": "cort-maxprob-thr25-2mm",
 }
@@ -595,10 +603,23 @@ def get_roi_masks(reference: nib.Nifti1Image,
         print(f"  [roi] {roi}: {int(m.sum())} voxels "
               f"({s['radius']:g} mm sphere at {s['center']})")
 
+    cort = fetch_atlas_harvard_oxford(CONFIG["cortical_atlas"])
+    cort_r = image.resample_to_img(cort.maps, reference, interpolation="nearest",
+                                   force_resample=True, copy_header=True)
+    cdata = cort_r.get_fdata()
+    labels = list(cort.labels)          # labels[0] is "Background", so index = value
+    y = xyz[:, 1].reshape(reference.shape[:3])
+    for roi, spec in CONFIG.get("cortical_rois", {}).items():
+        if spec["label"] not in labels:
+            raise ValueError(f"{roi}: label {spec['label']!r} not in {CONFIG['cortical_atlas']}")
+        m = cdata == labels.index(spec["label"])
+        if "y_min" in spec:
+            m &= y >= spec["y_min"]
+        masks[roi] = nib.Nifti1Image(m.astype(np.int8), reference.affine)
+        print(f"  [roi] {roi}: {int(m.sum())} voxels ({spec['label']}"
+              f"{', y >= %g' % spec['y_min'] if 'y_min' in spec else ''})")
+
     if CONFIG.get("global_roi") and analysis_mask is not None:
-        cort = fetch_atlas_harvard_oxford(CONFIG["cortical_atlas"])
-        cort_r = image.resample_to_img(cort.maps, reference, interpolation="nearest",
-                                       force_resample=True, copy_header=True)
         am = image.resample_to_img(analysis_mask, reference, interpolation="nearest",
                                    force_resample=True, copy_header=True)
         m = (cort_r.get_fdata() > 0) & (am.get_fdata() > 0)

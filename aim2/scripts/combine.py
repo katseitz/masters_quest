@@ -51,7 +51,7 @@ def main():
 
     # antic_prevfb_concat.py writes the default scheme to concat_prevfb/,
     # --prev-scheme runs to concat_prevfb_<scheme>/, and --gap-check appends _gap
-    name = "concat_prevfb_rt"
+    name = "concat_prevfb_dec26"
     if args.scheme != "incentive" and (BASE / f"{name}_{args.scheme}").exists():
         name = f"{name}_{args.scheme}"
     if args.rt_modulator:
