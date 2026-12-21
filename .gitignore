@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+logs/
+thesis_status/
+*.nii
+*.nii.gz
+.DS_Store
