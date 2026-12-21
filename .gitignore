@@ -5,3 +5,4 @@ thesis_status/
 *.nii
 *.nii.gz
 .DS_Store
+_archive/*.tar.gz
