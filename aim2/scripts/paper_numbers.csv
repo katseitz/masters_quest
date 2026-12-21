@@ -1,0 +1,67 @@
+section,label,n,t,d,p,flipped,note
+cue,vs win vs neutral,184,9.000773492957762,0.6635458253544193,2.86366880787789e-16,False,
+cue,dacc win vs neutral,184,7.829526955647515,0.5772003850540831,3.825031600543427e-13,False,
+cue,ai win vs neutral,184,3.619649114047833,0.2668440729847764,0.00038168865795444357,False,
+cue,acc win vs neutral,184,5.356884105154798,0.3949147356795495,2.521878461131637e-07,False,
+cue,caudate win vs neutral,184,10.118669570889171,0.7459582176084665,2.1408971468527569e-19,False,
+cue,putamen win vs neutral,184,0.19244562019312242,0.014187279347358169,0.8476065542100262,False,
+feedback,vs miss vs hit (money trials),184,-9.397601161506167,-0.6928003492080013,2.2937149593391422e-17,False,
+feedback,dacc miss vs hit (money trials),184,10.064885114538159,0.7419931748809061,3.044275437862971e-19,False,
+feedback,ai miss vs hit (money trials),184,8.987155252220075,0.6625418753275428,3.120695372247417e-16,False,
+feedback,acc miss vs hit (money trials),184,8.031446817594862,0.5920861147701049,1.1407042165164185e-13,False,
+feedback,caudate miss vs hit (money trials),184,-1.8671365213693312,-0.13764713055947206,0.06348181486005784,False,
+feedback,putamen miss vs hit (money trials),184,-7.3270932693888255,-0.5401604822840346,7.278535961554026e-12,False,
+feedback,dacc miss vs hit ($0 trials),184,8.111504367095362,0.5979880356217654,7.033360612840849e-14,False,
+feedback,vs miss vs hit ($0 trials),184,-4.861957073181062,-0.3584282308054771,2.493122406842002e-06,False,
+feedback,vs money × outcome,184,-3.628989796272699,-0.2675326772143042,0.00036904034690347004,False,
+feedback,dacc money × outcome,184,1.8827649881586894,0.13879927641703446,0.06131902835704616,False,
+anticipation,vs hit > miss,184,4.036899117281827,0.29760415132600504,7.954681475958962e-05,True,
+anticipation,dacc hit > miss,184,2.692137868451001,0.19846703678154537,0.007758286976936998,True,
+anticipation,ai hit > miss,184,2.621860003937285,0.19328608387239976,0.009481364724173465,True,
+anticipation,acc hit > miss,184,3.825902399237928,0.2820492669006773,0.0001786389307366323,True,
+anticipation,caudate hit > miss,184,-0.6646933321147486,-0.049001842565057616,0.507083391441442,True,
+anticipation,putamen hit > miss,184,-1.054613213552119,-0.07774711759646333,0.29299263373155565,True,
+anticipation,vs cue × previous outcome (win vs neutral),184,-0.340175297864611,-0.02507805567636652,0.7341146694767389,True,
+baseline,vs after miss vs after $0,184,-5.988794829631791,-0.4414998123456226,1.0955635252313011e-08,False,
+baseline,acc after miss vs after $0,184,-3.0579180234156182,-0.22543270756685763,0.002563066882828625,False,
+baseline,ai after miss vs after $0,184,-2.722693526616238,-0.20071962978728683,0.007101610288762258,False,
+baseline,dacc after miss vs after $0,184,-1.8503594905735847,-0.13641031143997415,0.06587389246094445,False,
+baseline,caudate after miss vs after $0,184,0.8413889793322902,0.06202801849996259,0.4012281770682141,False,
+baseline,putamen after miss vs after $0,184,0.7134198896352909,0.05259401204381906,0.47649478401727097,False,
+baseline,cortex_all after miss vs after $0,184,-1.67024722787436,-0.12313225927004494,0.0965799473475078,False,
+baseline,vs after hit vs after $0,184,-2.253670704715307,-0.16614280861610517,0.025403198564648614,False,
+baseline,dacc after hit vs after $0,184,1.083361227538457,0.07986644930532037,0.280073444857181,False,
+baseline,ai after hit vs after $0,184,0.20790658752796945,0.015327076981306576,0.8355331017887478,False,
+baseline,acc after hit vs after $0,184,1.0985670453454355,0.08098743706651829,0.27340019691208495,False,
+baseline,caudate after hit vs after $0,184,0.13528435908340475,0.00997329527020936,0.8925357391888636,False,
+baseline,putamen after hit vs after $0,184,-0.5876420923340829,-0.04332154980634693,0.5574969562205463,False,
+baseline,cortex_all after hit vs after $0,184,0.38514792062153014,0.028393481412714725,0.7005751050153792,False,
+baseline,VS minus dacc: after miss vs after $0,184,-1.7526912399496564,-0.12921011247686476,0.08132968186226104,False,negative = larger post-miss drop in VS (not yet in the paper)
+baseline,VS minus ai: after miss vs after $0,184,-2.789332334902162,-0.2056323079120407,0.005840695122598728,False,negative = larger post-miss drop in VS (not yet in the paper)
+baseline,VS minus acc: after miss vs after $0,184,-2.4808044011573394,-0.18288732687215814,0.014011487021202576,False,negative = larger post-miss drop in VS (not yet in the paper)
+cortex,cortex_all hit > miss,184,0.9877061457778123,0.07281466311984731,0.3246007035561798,True,
+cortex,vs minus cortex (hit > miss),184,-0.5147562420842601,-0.037948333637923534,0.6073445213893169,True,paper reports the largest |t| and smallest p
+cortex,dacc minus cortex (hit > miss),184,-0.46517645201250607,-0.034293263020959266,0.6423581615665248,True,paper reports the largest |t| and smallest p
+cortex,ai minus cortex (hit > miss),184,-0.6470352798615305,-0.04770007368200769,0.5184198795507428,True,paper reports the largest |t| and smallest p
+cortex,acc minus cortex (hit > miss),184,-0.5116777122224955,-0.037721381405473625,0.609493460166062,True,paper reports the largest |t| and smallest p
+stake_split,vs hit > miss after $0 trials,184,2.638422768525553,0.19450710707751345,0.009046855709559352,True,
+stake_split,dacc hit > miss after $0 trials,184,3.8647532987973863,0.2849133932153891,0.00015429026132386035,True,
+stake_split,ai hit > miss after $0 trials,184,3.929277521777309,0.2896701820431564,0.00012066731378812339,True,
+stake_split,acc hit > miss after $0 trials,184,4.233819508636231,0.3121213151800457,3.6323200706198614e-05,True,
+stake_split,vs money × previous outcome,184,-0.5006930647911417,-0.0369115824529983,0.6171888052596559,False,paper reports the largest |t| and smallest p
+stake_split,dacc money × previous outcome,184,1.2976631017746392,0.09566499307784207,0.19603646643045308,False,paper reports the largest |t| and smallest p
+stake_split,ai money × previous outcome,184,0.9983750753764901,0.07360118704490129,0.31941580614132564,False,paper reports the largest |t| and smallest p
+stake_split,acc money × previous outcome,184,0.528385113451776,0.03895306736522856,0.5978722602987502,False,paper reports the largest |t| and smallest p
+stake_split,cortex_all money × previous outcome,184,-0.6434514384072083,-0.047435869384720546,0.5207367288002888,False,paper reports the largest |t| and smallest p
+gap,vs interval × previous outcome,184,-1.4372908364968973,-0.10595848624830546,0.15234299480545832,False,carry-over predicts a positive value
+gap,dacc interval × previous outcome,184,0.15033943468257416,0.011083170168410062,0.8806623980406219,False,carry-over predicts a positive value
+gap,ai interval × previous outcome,184,0.1171357942599867,0.008635365320725006,0.9068809017163526,False,carry-over predicts a positive value
+gap,acc interval × previous outcome,184,-0.015358959280685215,-0.00113227750042382,0.987762537130175,False,carry-over predicts a positive value
+gap,cortex_all interval × previous outcome,184,1.4673578394631954,0.10817505511483852,0.14399525163425328,False,carry-over predicts a positive value
+whole_brain,median z hit > miss anticipation,231366,0.48452797532081604,,,True,median z
+whole_brain,median z hit vs miss feedback,231366,-0.15599731355905533,,,True,median z
+whole_brain,median z win vs neutral anticipation,231366,-0.052447857335209846,,,False,median z
+whole_brain,mean z Central Opercular Cortex,1886,3.4834556992690167,,0.6086956521739131,True,t = mean z; p = share of voxels beyond 3.29
+whole_brain,mean z Heschl's Gyrus (includes H1 and H2),604,2.944510261349331,,0.3675496688741722,True,t = mean z; p = share of voxels beyond 3.29
+whole_brain,mean z Planum Polare,749,2.7213502351930727,,0.35647530040053405,True,t = mean z; p = share of voxels beyond 3.29
+whole_brain,mean z Insular Cortex,2341,1.8543451793614372,,0.19222554463904315,True,t = mean z; p = share of voxels beyond 3.29

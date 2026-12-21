@@ -18,7 +18,9 @@ unset PYTHONPATH PYTHONHOME
 KM=/projects/b1108/studies/crest/data/processed/neuroimaging/kat_masters
 cd /projects/b1108/projects/kat_seitz/masters/aim2/scripts/parametric_regressors/group_maps
 
+CON=${1:-after_miss_vs_after_hit}
 /home/sir8526/.conda/envs/mid_fmri/bin/python -u group_map_prevfbk.py \
     --src $KM/concat_prevfb_dec26 \
-    --out-dir $KM/group_prevfb_main/after_miss_vs_after_hit \
+    --contrast $CON \
+    --out-dir $KM/group_prevfb_dec/$CON \
     --permute --n-perm 5000 --n-jobs 8
